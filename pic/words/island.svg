@@ -1,0 +1,17 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#7dd3fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="16" fill="url(#bg)"/>
+  
+      <rect x="0" y="170" width="400" height="90" fill="#0284c7"/>
+      <path d="M110 175 C140 138, 260 138, 290 175 Z" fill="#fde047"/>
+      <path d="M195 148 Q208 110 198 85" stroke="#92400e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M198 85 Q165 72 152 95" stroke="#16a34a" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M198 85 Q230 70 245 92" stroke="#22c55e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M198 85 Q195 58 220 55" stroke="#15803d" stroke-width="7" fill="none" stroke-linecap="round"/>
+    
+</svg>

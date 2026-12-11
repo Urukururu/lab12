@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning</title>
+    <link rel="icon" type="image/png" href="./pic/favicon.png">
+    <link rel="stylesheet" href="./style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+    <script src="./script.js" defer></script>
+</head>
+<body>
+    <button type="button" id="themeBtn" aria-label="Перемкнути тему">🌙 / ☀️</button>
+
+    <main class="app">
+        <header class="app-header">
+            <h1>Language Learning</h1>
+            <div class="level-selector" role="group" aria-label="Рівень складності">
+                <button type="button" class="level-btn level-btn-auto active" data-level="AUTO">Автовизначення</button>
+                <button type="button" class="level-btn" data-level="A1">A1</button>
+                <button type="button" class="level-btn" data-level="A2">A2</button>
+                <button type="button" class="level-btn" data-level="B1">B1</button>
+                <button type="button" class="level-btn" data-level="B2">B2</button>
+                <button type="button" class="level-btn" data-level="C1">C1</button>
+            </div>
+        </header>
+
+        <section class="card-section">
+            <div class="word-card" id="wordCard" tabindex="0" role="button" aria-label="Картка зі словом. Натисніть для перевірки перекладу">
+                <div class="card-overlay"></div>
+                <span class="card-badge" id="cardLevelBadge">A1</span>
+                <div class="card-center">
+                    <p class="word-text" id="wordText">...</p>
+                    <p class="card-hint" id="cardHint">Натисніть на картку для перевірки</p>
+                </div>
+                <div class="card-feedback" id="cardFeedback"></div>
+            </div>
+
+            <div class="step-row">
+                <button type="button" class="nav-btn" id="prevBtn" aria-label="Попереднє слово">←</button>
+                <span class="step-counter" id="stepCounter">1/10</span>
+                <button type="button" class="nav-btn" id="nextBtn" aria-label="Наступне слово">→</button>
+            </div>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="translationInput"
+                    placeholder="Введіть переклад українською..."
+                    autocomplete="off"
+                >
+                <p class="validation-msg" id="validationMsg"></p>
+            </div>
+        </section>
+
+        <section class="stats" aria-label="Статистика відповідей">
+            <p class="stats-title">Статистика</p>
+            <div class="stats-grid">
+                <div class="stat-item correct">
+                    <span class="stat-label">Правильно</span>
+                    <span class="stat-value" id="correctCount">0</span>
+                </div>
+                <div class="stat-item wrong">
+                    <span class="stat-label">Неправильно</span>
+                    <span class="stat-value" id="wrongCount">0</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="actions">
+            <button type="button" id="resetBtn" class="btn-secondary">Почати заново</button>
+        </div>
+    </main>
+
+    <div class="modal-backdrop" id="resultModal" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <h2 id="modalTitle">Рівень знань мови</h2>
+            <div class="modal-level-badge" id="modalLevelBadge">A1</div>
+            <p class="modal-level-name" id="modalLevelName">Початковий рівень</p>
+            <p class="modal-score" id="modalScore">Правильно: 0 з 10 (0%)</p>
+            <p class="modal-description" id="modalDescription"></p>
+            <div class="modal-actions">
+                <button type="button" id="modalPracticeBtn" class="btn-primary" style="display: none;">Практикувати рівень</button>
+                <button type="button" id="modalRestartBtn" class="btn-primary">Спробувати ще раз</button>
+                <button type="button" id="modalCloseBtn" class="btn-secondary">Закрити</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
